@@ -1,0 +1,547 @@
+/* ===============================================
+   CSS RESET & BASE STYLES
+   =============================================== */
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+/* 4. Add accessible line-height & improve text rendering */
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 5. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 6. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 7. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 8. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/* 9. Create a root stacking context */
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/* ===============================================
+   CUSTOM PROPERTIES (CSS VARIABLES)
+   =============================================== */
+
+:root {
+  /* Color Variables */
+  --clr-neutral: hsl(210, 8%, 95%);
+  --clr-primary-400: hsl(179, 100%, 35%);
+  --clr-primary-600: hsl(186, 50%, 27%);
+  --clr-secondary-200: hsl(53, 30%, 48%);
+  --clr-secondary-400: hsl(28, 80%, 56%);
+
+  /* HSL Color Values (for alpha transparency) */
+  --hsl-neutral: 210, 8%, 95%;
+  --hsl-primary-400: 179, 100%, 35%;
+  --hsl-primary-600: 186, 50%, 27%;
+  --hsl-secondary-400: 28, 80%, 56%;
+  --hsl-secondary-200: 53, 30%, 48%;
+}
+
+/* ===============================================
+   GLOBAL STYLES
+   =============================================== */
+
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: var(--clr-neutral);
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+li::marker {
+  color: var(--clr-secondary-400);
+}
+
+li {
+  font-size: 1rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  color: var(--clr-primary-600);
+}
+
+/* ===============================================
+   LAYOUT SYSTEM
+   =============================================== */
+
+.content-grid {
+  --padding-inline: 1rem;
+  --content-max-width: 900px;
+  --breakout-max-width: 1200px;
+  --breakout-size: calc(
+    (var(--breakout-max-width) - var(--content-max-width)) / 2
+  );
+
+  display: grid;
+  grid-template-columns:
+    [full-width-start] minmax(var(--padding-inline), 1fr)
+    [breakout-start] minmax(0, var(--breakout-size))
+    [content-start] min(
+      100% - (var(--padding-inline) * 2),
+      var(--content-max-width)
+    )
+    [content-end]
+    minmax(0, var(--breakout-size)) [breakout-end]
+    minmax(var(--padding-inline), 1fr) [full-width-end];
+}
+
+.content-grid > :not(.breakout, .full-width),
+.full-width > :not(.breakout, .full-width) {
+  grid-column: content;
+}
+
+.content-grid > .breakout {
+  grid-column: breakout;
+}
+
+.content-grid > .full-width {
+  grid-column: full-width;
+}
+
+.content-inline {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding-block: 3rem;
+}
+
+.content-inline h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--clr-primary-400);
+}
+
+.content-inline img {
+  border-radius: 1rem;
+  width: 100%;
+  object-fit: cover;
+}
+
+.content-inline p,
+.content-block p {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--clr-primary-600);
+}
+.content-block {
+  text-align: center;
+  padding-top: 2rem;
+}
+
+.content-block h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--clr-primary-400);
+}
+
+img.full-width {
+  width: 100%;
+  object-fit: cover;
+  top: -50%;
+}
+
+/* ===============================================
+   HEADER & NAVIGATION
+   =============================================== */
+
+.primary-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 500;
+  padding-block: 1rem;
+  background-color: var(--clr-neutral);
+  box-shadow: 0px 3px 10px var(--clr-primary-600);
+}
+
+.primary-header__layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  max-width: 250px;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--clr-primary-400);
+}
+
+/* Navigation Styles */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: max(3vw, 1rem);
+}
+
+nav a {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--clr-primary-400);
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+nav a:hover:not(.nav-cta),
+nav a:focus:not(.nav-cta) {
+  color: var(--clr-primary-600);
+}
+
+.nav-cta {
+  padding: 0.7rem 2rem;
+  background-color: var(--clr-secondary-400);
+  border-radius: 0.5rem;
+  color: var(--clr-neutral);
+  transition: background-color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.nav-cta:hover,
+.nav-cta:focus {
+  background-color: var(--clr-primary-400);
+}
+
+/* ===============================================
+   HERO SECTION
+   =============================================== */
+
+.hero {
+  position: relative;
+}
+
+.hero img {
+  width: 100%;
+  max-height: 80vh;
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+
+.hero-text {
+  position: absolute;
+  /* left: min(100% - (var(--padding-inline) * 2), var(--content-max-width)); */
+  padding-inline: 2rem;
+  padding-block-end: 2rem;
+  border-radius: 3rem;
+  color: white;
+  transform: translate(-50%, -50%);
+}
+
+.hero-text-top-center {
+  top: 45%;
+  left: 50%;
+  text-align: center;
+}
+
+.hero-text-btm-left {
+  top: 60%;
+  left: 30%;
+}
+
+@media (max-width: 1460px) {
+  .hero-text-btm-left {
+    left: 50%;
+  }
+}
+
+.hero-text h1 {
+  font-size: 6cqw;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  font-weight: 500;
+  max-width: 70ch;
+}
+
+.hero-card {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5rem;
+  background-color: hsl(var(--hsl-primary-400), 0.1);
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  border-radius: 2rem;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.hero-card div {
+  padding: 1rem;
+}
+
+.hero-card h3 {
+  font-size: 0.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-card p {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* ===============================================
+   BANNER SECTION
+   =============================================== */
+
+.banner {
+  position: relative;
+  margin-top: 10rem;
+  text-align: center;
+}
+
+.banner .banner-text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  color: var(--clr-neutral);
+}
+
+.banner h2 {
+  font-size: 5cqw;
+  margin-bottom: 1rem;
+  color: var(--clr-neutral);
+}
+
+.banner p {
+  font-weight: 700;
+}
+
+.banner img {
+  width: 100%;
+  max-height: 40vh;
+  object-fit: cover;
+}
+
+/* ===============================================
+   CARD COMPONENTS
+   =============================================== */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--clr-neutral);
+  margin-top: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+
+  height: 100%;
+}
+
+.card:hover,
+.card:focus {
+  transform: translateY(-5px);
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--clr-primary-600);
+}
+
+.card p {
+  padding-inline: 1rem;
+  padding-bottom: 1rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--clr-primary-600);
+}
+
+.card img {
+  border-radius: 1rem 1rem 0 0;
+  margin-bottom: 1rem;
+  height: 185px;
+}
+
+.card-price {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--clr-primary-400);
+}
+
+.card .btn {
+  margin-top: auto;
+  margin-inline: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-grid {
+  position: relative;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: -4rem;
+  margin-bottom: 4rem;
+}
+
+/* ===============================================
+   BUTTON COMPONENTS
+   =============================================== */
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-block: 1rem;
+  color: white;
+  background-color: var(--clr-secondary-400);
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-lg {
+  padding: 1rem 5rem;
+  font-size: 1.25rem;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: var(--clr-primary-400);
+  transform: scale(1.1);
+}
+
+/* ===============================================
+   FOOTER
+   =============================================== */
+
+footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  height: 30vh;
+  padding-block: 2rem;
+  background-color: var(--clr-primary-400);
+}
+
+.footer__layout,
+.footer__layout nav {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 12rem;
+}
+
+.footer__layout nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer__layout nav a {
+  color: var(--clr-neutral);
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.footer .nav-cta {
+  background-color: var(--clr-primary-600);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.footer .nav-cta:hover,
+.footer .nav-cta:focus {
+  background-color: var(--clr-secondary-400);
+}
+
+/* ===============================================
+   UTILITY CLASSES
+   =============================================== */
+
+.sticky {
+  position: sticky;
+  top: 4.5rem;
+}
+
+.accent-text {
+  color: var(--clr-secondary-400);
+  font-family: "Yusei Magic", sans-serif;
+}
+
+.bg-clr-neutral {
+  background-color: var(--clr-neutral);
+}
+
+.bg-clr-primary-400-op5 {
+  background-color: hsl(var(--hsl-primary-400), 0.5);
+}
+
+.min-height-90vh {
+  min-height: 90vh;
+}
+
+/* ================================================
+   RECENT EDITS
+   ===============================================  */
